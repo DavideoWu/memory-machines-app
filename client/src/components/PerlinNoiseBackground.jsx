@@ -19,13 +19,12 @@ function PerlinNoiseBackground({ sentiment = 0 }) {
       canvas.width = window.innerWidth
       canvas.height = window.innerHeight
     }
-    
+  
     resizeCanvas()
     window.addEventListener('resize', resizeCanvas)
 
     const normalizedSentiment = sentiment / 100
 
-    // Color mapping based on sentiment
     // Low sentiment (0-33): Blue/purple (sad)
     // Mid sentiment (34-66): Green/yellow (neutral)
     // High sentiment (67-100): Red/orange (happy)
@@ -78,7 +77,7 @@ function PerlinNoiseBackground({ sentiment = 0 }) {
           data[index] = Math.floor(color.r * brightness) 
           data[index + 1] = Math.floor(color.g * brightness) 
           data[index + 2] = Math.floor(color.b * brightness) 
-          data[index + 3] = Math.floor(100 + normalizedSentiment * 155) /
+          data[index + 3] = Math.floor(100 + normalizedSentiment * 155) 
         }
       }
 
